@@ -1,0 +1,141 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "GXCode",
+	"patterns": [
+		{ "include": "#comments" },
+		{ "include": "#keywords" },
+		{ "include": "#functions" },
+		{ "include": "#preprocessor" },
+		{ "include": "#types" },
+		{ "include": "#variables" },
+		{ "include": "#strings" },
+		{ "include": "#numbers" },
+		{ "include": "#constants" },
+		{ "include": "#classes" },
+		{ "include": "#operators" },
+		{ "include": "#brackets" }
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.double-slash.gxc",
+					"begin": "//",
+					"end": "\\n"
+				},
+				{
+					"name": "comment.block.triple-slash.gxc",
+					"begin": "^\\s*///",
+					"end": "^\\s*///",
+					"beginCaptures": {
+						"0": { "name": "comment.block.triple-slash.gxc" }
+					},
+					"endCaptures": {
+						"0": { "name": "comment.block.triple-slash.gxc" }
+					},
+					"patterns": [{ "match": ".+" }]
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.gxc",
+					"match": "\\b(if|else|while|switch|case|repeat|iterate|for|try|treat|afterwards|return|out)\\b"
+				},
+				{
+					"name": "keyword.other.gxc",
+					"match": "\\b(entrypoint|new)\\b"
+				}
+			]
+		},
+		"functions": {
+			"begin": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\(",
+			"beginCaptures": {
+				"1": { "name": "entity.name.function.gxc" }
+			},
+			"end": "\\)",
+			"patterns": [
+				{ "include": "#strings" },
+				{ "include": "#types" },
+				{ "include": "#variables" }
+			]
+		},
+		"preprocessor": {
+			"patterns": [
+				{
+					"match": "#\\s*ns\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+					"captures": {
+						"0": { "name": "meta.preprocessor.namespace.gxc" },
+						"1": { "name": "variable.other.namespace.gxc" }
+					}
+				},
+				{
+					"name": "meta.preprocessor.using.gxc",
+					"match": "using\\s+\\w+"
+				}
+			]
+		},
+		"types": {
+			"name": "storage.type.gxc",
+			"match": "\\b(str|int|dec|bool|rex|class|method|init)\\b"
+		},
+		"variables": {
+			"name": "variable.other.gxc",
+			"match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\b(?!(?:\\s*\\()|(?:\\s*\\{))"
+		},
+		"strings": {
+			"name": "string.quoted.double.gxc",
+			"begin": "\"",
+			"end": "\"",
+			"beginCaptures": {
+				"0": { "name": "punctuation.definition.string.begin.gxc" }
+			},
+			"endCaptures": {
+				"0": { "name": "punctuation.definition.string.end.gxc" }
+			},
+			"patterns": [
+				{ "name": "constant.character.escape.gxc", "match": "\\\\." }
+			]
+		},
+		"numbers": {
+			"name": "constant.numeric.gxc",
+			"match": "\\b\\d+(\\.\\d+)?\\b"
+		},
+		"constants": {
+			"name": "constant.language.gxc",
+			"match": "\\b(true|false)\\b"
+		},
+		"classes": {
+			"patterns": [
+				{
+					"name": "storage.modifier.gxc",
+					"match": "\\b(private|public)\\b"
+				},
+				{
+					"match": "class\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+					"captures": { "1": { "name": "entity.name.class.gxc" } }
+				}
+			]
+		},
+		"operators": {
+			"name": "keyword.operator.gxc",
+			"match": "(==|!=|=|\\+=|-=\\*=|/|rt)"
+		},
+		"brackets": {
+			"patterns": [
+				{
+					"name": "punctuation.section.braces.begin.gxc",
+					"match": "{"
+				},
+				{ "name": "punctuation.section.braces.end.gxc", "match": "}" },
+				{
+					"name": "punctuation.section.parens.begin.gxc",
+					"match": "\\("
+				},
+				{ "name": "punctuation.section.parens.end.gxc", "match": "\\)" }
+			]
+		}
+	},
+	"scopeName": "source.gxc"
+}

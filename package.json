@@ -1,0 +1,41 @@
+{
+	"name": "gxcode",
+	"displayName": "GXCode",
+	"description": "Adds useful features for GXCode files.",
+	"version": "0.0.1",
+	"publisher": "LukasGX",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/LukasGX/GXCode-VSC"
+	},
+	"icon": "icon.png",
+	"engines": {
+		"vscode": "^1.116.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "gxc",
+				"aliases": [
+					"GXCode",
+					"gxc"
+				],
+				"extensions": [
+					".gxc"
+				],
+				"configuration": "./language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "gxc",
+				"scopeName": "source.gxc",
+				"path": "./syntaxes/gxc.tmLanguage.json"
+			}
+		]
+	}
+}
