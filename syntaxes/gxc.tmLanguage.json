@@ -3,86 +3,32 @@
 	"name": "GXCode",
 	"patterns": [
 		{ "include": "#comments" },
-		{ "include": "#keywords" },
-		{ "include": "#functions" },
-		{ "include": "#preprocessor" },
-		{ "include": "#types" },
-		{ "include": "#variables" },
 		{ "include": "#strings" },
-		{ "include": "#numbers" },
-		{ "include": "#constants" },
+		{ "include": "#preprocessor" },
 		{ "include": "#classes" },
+		{ "include": "#keywords" },
+		{ "include": "#types" },
+		{ "include": "#constants" },
+		{ "include": "#numbers" },
+		{ "include": "#outputVariables" },
 		{ "include": "#operators" },
-		{ "include": "#brackets" }
+		{ "include": "#functions" },
+		{ "include": "#variables" },
+		{ "include": "#punctuation" }
 	],
 	"repository": {
 		"comments": {
 			"patterns": [
 				{
-					"name": "comment.line.double-slash.gxc",
-					"begin": "//",
-					"end": "\\n"
-				},
-				{
 					"name": "comment.block.triple-slash.gxc",
-					"begin": "^\\s*///",
-					"end": "^\\s*///",
-					"beginCaptures": {
-						"0": { "name": "comment.block.triple-slash.gxc" }
-					},
-					"endCaptures": {
-						"0": { "name": "comment.block.triple-slash.gxc" }
-					},
-					"patterns": [{ "match": ".+" }]
-				}
-			]
-		},
-		"keywords": {
-			"patterns": [
-				{
-					"name": "keyword.control.gxc",
-					"match": "\\b(if|else|while|switch|case|repeat|iterate|for|try|treat|afterwards|return|out)\\b"
+					"begin": "//(?=/)",
+					"end": "///"
 				},
 				{
-					"name": "keyword.other.gxc",
-					"match": "\\b(entrypoint|new)\\b"
+					"name": "comment.line.double-slash.gxc",
+					"match": "//.*$"
 				}
 			]
-		},
-		"functions": {
-			"begin": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\(",
-			"beginCaptures": {
-				"1": { "name": "entity.name.function.gxc" }
-			},
-			"end": "\\)",
-			"patterns": [
-				{ "include": "#strings" },
-				{ "include": "#types" },
-				{ "include": "#variables" }
-			]
-		},
-		"preprocessor": {
-			"patterns": [
-				{
-					"match": "#\\s*ns\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
-					"captures": {
-						"0": { "name": "meta.preprocessor.namespace.gxc" },
-						"1": { "name": "variable.other.namespace.gxc" }
-					}
-				},
-				{
-					"name": "meta.preprocessor.using.gxc",
-					"match": "using\\s+\\w+"
-				}
-			]
-		},
-		"types": {
-			"name": "storage.type.gxc",
-			"match": "\\b(str|int|dec|bool|rex|class|method|init)\\b"
-		},
-		"variables": {
-			"name": "variable.other.gxc",
-			"match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\b(?!(?:\\s*\\()|(?:\\s*\\{))"
 		},
 		"strings": {
 			"name": "string.quoted.double.gxc",
@@ -95,45 +41,157 @@
 				"0": { "name": "punctuation.definition.string.end.gxc" }
 			},
 			"patterns": [
-				{ "name": "constant.character.escape.gxc", "match": "\\\\." }
+				{
+					"name": "constant.character.escape.gxc",
+					"match": "\\\\[\"\\\\nt]"
+				},
+				{
+					"name": "invalid.illegal.unknown-escape.gxc",
+					"match": "\\\\."
+				}
 			]
 		},
-		"numbers": {
-			"name": "constant.numeric.gxc",
-			"match": "\\b\\d+(\\.\\d+)?\\b"
+		"preprocessor": {
+			"patterns": [
+				{
+					"name": "meta.preprocessor.namespace.gxc",
+					"match": "(#)\\s*(ns)\\b(?:\\s+(\\p{L}[\\p{L}\\p{Nd}_]*))?",
+					"captures": {
+						"1": { "name": "punctuation.definition.directive.gxc" },
+						"2": { "name": "keyword.control.directive.gxc" },
+						"3": { "name": "entity.name.namespace.gxc" }
+					}
+				},
+				{
+					"name": "meta.preprocessor.using.gxc",
+					"match": "\\b(using)\\b(?:\\s+(\\p{L}[\\p{L}\\p{Nd}_]*))?",
+					"captures": {
+						"1": { "name": "keyword.control.directive.gxc" },
+						"2": { "name": "entity.name.namespace.gxc" }
+					}
+				}
+			]
+		},
+		"classes": {
+			"patterns": [
+				{
+					"match": "\\b(class)\\s+(\\p{L}[\\p{L}\\p{Nd}_]*)",
+					"captures": {
+						"1": { "name": "storage.type.gxc" },
+						"2": { "name": "entity.name.class.gxc" }
+					}
+				},
+				{
+					"name": "storage.modifier.gxc",
+					"match": "\\bprivate\\b"
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.gxc",
+					"match": "\\b(if|else|switch|case|default|repeat|iterate|while|continue|break|exit|try|treat|afterwards|return|out|shout)\\b"
+				},
+				{
+					"name": "keyword.operator.logical.gxc",
+					"match": "\\bxor\\b"
+				},
+				{
+					"name": "keyword.other.gxc",
+					"match": "\\b(entrypoint|new|inst|ns)\\b"
+				}
+			]
+		},
+		"types": {
+			"name": "storage.type.gxc",
+			"match": "\\b(str|int|dec|bool|rex|class|method|init)\\b"
 		},
 		"constants": {
 			"name": "constant.language.gxc",
 			"match": "\\b(true|false)\\b"
 		},
-		"classes": {
+		"numbers": {
+			"name": "constant.numeric.gxc",
+			"match": "(?<![\\p{L}\\p{Nd}_])\\d+(\\.\\d*)?"
+		},
+		"outputVariables": {
+			"match": "(?<!\\|)(\\|)(?!\\|)\\s*(\\p{L}[\\p{L}\\p{Nd}_]*)?",
+			"captures": {
+				"1": { "name": "punctuation.separator.output-variable.gxc" },
+				"2": { "name": "variable.parameter.gxc" }
+			}
+		},
+		"operators": {
 			"patterns": [
 				{
-					"name": "storage.modifier.gxc",
-					"match": "\\b(private|public)\\b"
+					"name": "keyword.operator.comparison.gxc",
+					"match": "===|==|!=|<=|>=|<|>"
 				},
 				{
-					"match": "class\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
-					"captures": { "1": { "name": "entity.name.class.gxc" } }
+					"name": "keyword.operator.assignment.compound.gxc",
+					"match": "\\+=|-=|\\*=|/=|\\^="
+				},
+				{
+					"name": "keyword.operator.logical.gxc",
+					"match": "&&|\\|\\||!"
+				},
+				{
+					"name": "keyword.operator.increment-decrement.gxc",
+					"match": "\\+\\+|--"
+				},
+				{
+					"name": "keyword.operator.assignment.gxc",
+					"match": "="
+				},
+				{
+					"name": "keyword.operator.arithmetic.gxc",
+					"match": "[-+*/^]"
 				}
 			]
 		},
-		"operators": {
-			"name": "keyword.operator.gxc",
-			"match": "(==|!=|=|\\+=|-=\\*=|/|rt)"
+		"functions": {
+			"name": "entity.name.function.gxc",
+			"match": "(?<![\\p{L}\\p{Nd}_])\\p{L}[\\p{L}\\p{Nd}_]*(?=\\s*\\()"
 		},
-		"brackets": {
+		"variables": {
+			"name": "variable.other.gxc",
+			"match": "(?<![\\p{L}\\p{Nd}_])\\p{L}[\\p{L}\\p{Nd}_]*"
+		},
+		"punctuation": {
 			"patterns": [
 				{
 					"name": "punctuation.section.braces.begin.gxc",
-					"match": "{"
+					"match": "\\{"
 				},
-				{ "name": "punctuation.section.braces.end.gxc", "match": "}" },
+				{
+					"name": "punctuation.section.braces.end.gxc",
+					"match": "\\}"
+				},
 				{
 					"name": "punctuation.section.parens.begin.gxc",
 					"match": "\\("
 				},
-				{ "name": "punctuation.section.parens.end.gxc", "match": "\\)" }
+				{
+					"name": "punctuation.section.parens.end.gxc",
+					"match": "\\)"
+				},
+				{
+					"name": "punctuation.section.brackets.begin.gxc",
+					"match": "\\["
+				},
+				{
+					"name": "punctuation.section.brackets.end.gxc",
+					"match": "\\]"
+				},
+				{
+					"name": "punctuation.terminator.statement.gxc",
+					"match": ";"
+				},
+				{
+					"name": "punctuation.separator.comma.gxc",
+					"match": ","
+				}
 			]
 		}
 	},
