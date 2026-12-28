@@ -2,7 +2,7 @@
 	"name": "gxcode",
 	"displayName": "GXCode",
 	"description": "Adds useful features for GXCode files.",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"publisher": "LukasGX",
 	"license": "MIT",
 	"repository": {
